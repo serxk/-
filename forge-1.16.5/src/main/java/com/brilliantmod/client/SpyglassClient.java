@@ -116,7 +116,7 @@ public final class SpyglassClient {
             }
         }
         for (Entity e : visible) {
-            if (!glowing.contains(e) && e.isCurrentlyGlowing()) {
+            if (!glowing.contains(e) && e.isGlowing()) {
                 continue; // glows for another reason, leave it alone
             }
             glowing.add(e);
