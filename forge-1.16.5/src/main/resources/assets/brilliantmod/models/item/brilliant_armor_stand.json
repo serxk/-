@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "brilliantmod:item/brilliant_armor_stand"
+  }
+}

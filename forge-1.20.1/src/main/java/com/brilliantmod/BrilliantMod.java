@@ -33,6 +33,7 @@ public class BrilliantMod {
     public BrilliantMod() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ITEMS.register(bus);
+        Extras.register(bus);
         bus.addListener(this::fillTab);
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, Config.SPEC);
         MinecraftForge.EVENT_BUS.register(new Trades());

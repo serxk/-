@@ -1,4 +1,9 @@
 {
   "item.brilliantmod.brilliant": "Brilliant",
-  "item.brilliantmod.brilliant_half": "Brilliant Half"
+  "item.brilliantmod.brilliant_half": "Brilliant Half",
+  "item.brilliantmod.brilliant_spyglass": "Brilliant Spyglass",
+  "item.brilliantmod.brilliant_armor_stand": "Brilliant Armor Stand",
+  "entity.brilliantmod.brilliant_armor_stand": "Brilliant Armor Stand",
+  "brilliantmod.distance": "Distance in blocks: %s",
+  "item.brilliantmod.spyglass": "Spyglass"
 }

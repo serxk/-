@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " H ",
+    "HAH",
+    " H "
+  ],
+  "key": {
+    "H": {
+      "item": "brilliantmod:brilliant_half"
+    },
+    "A": {
+      "item": "minecraft:armor_stand"
+    }
+  },
+  "result": {
+    "item": "brilliantmod:brilliant_armor_stand"
+  }
+}
