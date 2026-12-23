@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "brilliantmod:brilliant"
+  },
+  "result": "minecraft:diamond",
+  "count": 1
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "brilliantmod:brilliant"
+    }
+  ],
+  "result": {
+    "item": "brilliantmod:brilliant_half",
+    "count": 2
+  }
+}
