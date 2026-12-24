@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/armor_stand"
+    "layer0": "minecraft:item/armor_stand",
+    "layer1": "brilliantmod:item/stand_sparks"
   }
 }
