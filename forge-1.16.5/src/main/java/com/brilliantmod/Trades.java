@@ -83,7 +83,7 @@ public class Trades {
             Deal deal = enabled ? Deal.of(o) : null;
             if (deal != null) {
                 LinkedOffer old = linked.get(o);
-                wanted.add(old != null ? old : new LinkedOffer(o, deal));
+                wanted.add(old != null ? old : new LinkedOffer(o, deal, merchant));
             }
         }
         if (!offers.equals(wanted)) {

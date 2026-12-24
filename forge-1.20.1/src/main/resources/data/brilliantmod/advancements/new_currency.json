@@ -1,0 +1,19 @@
+{
+  "parent": "brilliantmod:jeweler",
+  "display": {
+    "icon": {
+      "item": "minecraft:emerald"
+    },
+    "title": {
+      "translate": "advancements.brilliantmod.new_currency.title"
+    },
+    "description": {
+      "translate": "advancements.brilliantmod.new_currency.description"
+    }
+  },
+  "criteria": {
+    "bought": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

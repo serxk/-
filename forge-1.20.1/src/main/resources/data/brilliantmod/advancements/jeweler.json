@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "item": "brilliantmod:brilliant"
+    },
+    "title": {
+      "translate": "advancements.brilliantmod.jeweler.title"
+    },
+    "description": {
+      "translate": "advancements.brilliantmod.jeweler.description"
+    },
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png"
+  },
+  "criteria": {
+    "has_brilliant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "brilliantmod:brilliant"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

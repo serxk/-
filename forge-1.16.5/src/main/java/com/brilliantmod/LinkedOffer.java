@@ -1,5 +1,9 @@
 package com.brilliantmod;
 
+import net.minecraft.advancements.Advancement;
+import net.minecraft.entity.merchant.villager.AbstractVillagerEntity;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.MerchantOffer;
 
@@ -9,10 +13,12 @@ import net.minecraft.item.MerchantOffer;
  */
 final class LinkedOffer extends MerchantOffer {
     final MerchantOffer original;
+    private final AbstractVillagerEntity merchant;
 
-    LinkedOffer(MerchantOffer original, Deal deal) {
+    LinkedOffer(MerchantOffer original, Deal deal, AbstractVillagerEntity merchant) {
         super(deal.costA, deal.costB, deal.result, original.getMaxUses(), original.getXp(), 0.0F);
         this.original = original;
+        this.merchant = merchant;
     }
 
     // Vanilla writes these to NBT from private fields; they hold Brilliants, so Trades can drop stale copies.
@@ -61,6 +67,18 @@ final class LinkedOffer extends MerchantOffer {
         Deal d = deal();
         a.shrink(d.costA.getCount());
         b.shrink(d.costB.getCount());
+        boolean bought = d.costA.getItem() == BrilliantMod.BRILLIANT.get() || d.costB.getItem() == BrilliantMod.BRILLIANT.get();
+        if (bought && merchant.getTradingPlayer() instanceof ServerPlayerEntity) {
+            award((ServerPlayerEntity) merchant.getTradingPlayer());
+        }
         return true;
+    }
+
+    // Vanilla triggers cannot see what was paid, so the first Brilliant purchase is granted here.
+    private static void award(ServerPlayerEntity player) {
+        Advancement advancement = player.server.getAdvancements().getAdvancement(new ResourceLocation(BrilliantMod.ID, "new_currency"));
+        if (advancement != null) {
+            player.getAdvancements().award(advancement, "bought");
+        }
     }
 }

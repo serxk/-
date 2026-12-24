@@ -5,5 +5,9 @@
   "item.brilliantmod.brilliant_armor_stand": "Brilliant Armor Stand",
   "entity.brilliantmod.brilliant_armor_stand": "Brilliant Armor Stand",
   "brilliantmod.distance": "Distance in blocks: %s",
-  "item.brilliantmod.spyglass": "Spyglass"
+  "item.brilliantmod.spyglass": "Spyglass",
+  "advancements.brilliantmod.jeweler.title": "Jeweler",
+  "advancements.brilliantmod.jeweler.description": "Get your first Brilliant",
+  "advancements.brilliantmod.new_currency.title": "New Currency",
+  "advancements.brilliantmod.new_currency.description": "Make your first purchase with Brilliants"
 }

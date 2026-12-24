@@ -94,7 +94,7 @@ public final class SpyglassClient {
                 aimed = mob;
             }
             if (center.subtract(eye).normalize().dot(look) >= cone
-                    && (clear(mc.level, eye, center) || clear(mc.level, eye, mob.getEyePosition()))) {
+                    && clear(mc.level, eye, center) && clear(mc.level, eye, mob.getEyePosition())) {
                 visible.add(mob);
             }
         }
@@ -118,13 +118,14 @@ public final class SpyglassClient {
         }
     }
 
-    // Glass and other non-opaque blocks do not hide a mob.
+    // Leaves and solid blocks hide a mob; glass does not.
     private static boolean clear(Level level, Vec3 from, Vec3 to) {
         Vec3 step = to.subtract(from);
         int steps = (int) (step.length() * 4) + 1;
         for (int i = 1; i < steps; i++) {
             BlockPos pos = BlockPos.containing(from.add(step.scale((double) i / steps)));
-            if (level.getBlockState(pos).isSolidRender(level, pos)) {
+            if (level.getBlockState(pos).isSolidRender(level, pos)
+                    || level.getBlockState(pos).getBlock() instanceof net.minecraft.world.level.block.LeavesBlock) {
                 return false;
             }
         }

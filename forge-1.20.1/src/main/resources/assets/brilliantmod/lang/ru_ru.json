@@ -4,5 +4,9 @@
   "item.brilliantmod.brilliant_spyglass": "Бриллиантовая подзорная труба",
   "item.brilliantmod.brilliant_armor_stand": "Бриллиантовая стойка для брони",
   "entity.brilliantmod.brilliant_armor_stand": "Бриллиантовая стойка для брони",
-  "brilliantmod.distance": "Расстояние в блоках: %s"
+  "brilliantmod.distance": "Расстояние в блоках: %s",
+  "advancements.brilliantmod.jeweler.title": "Ювелир",
+  "advancements.brilliantmod.jeweler.description": "Получите свой первый бриллиант",
+  "advancements.brilliantmod.new_currency.title": "Новая валюта",
+  "advancements.brilliantmod.new_currency.description": "Совершите первую покупку за бриллианты"
 }
