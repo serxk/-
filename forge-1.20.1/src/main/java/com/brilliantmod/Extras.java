@@ -5,6 +5,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
@@ -22,7 +23,12 @@ public final class Extras {
             () -> EntityType.Builder.<BrilliantStand>of(BrilliantStand::new, MobCategory.MISC)
                     .sized(0.5F, 1.975F).clientTrackingRange(10).build("brilliant_armor_stand"));
     public static final RegistryObject<Item> STAND_ITEM = ITEMS.register("brilliant_armor_stand",
-            () -> new BrilliantStandItem(new Item.Properties().stacksTo(16)));
+            () -> new BrilliantStandItem(new Item.Properties().stacksTo(16)) {
+                @Override
+                public boolean isFoil(ItemStack stack) {
+                    return true;
+                }
+            });
     public static final RegistryObject<Item> SPYGLASS = ITEMS.register("brilliant_spyglass",
             () -> new BrilliantSpyglassItem(new Item.Properties().stacksTo(1)));
 

@@ -19,6 +19,12 @@ public class BrilliantSpyglassItem extends Item {
         return ActionResult.consume(player.getItemInHand(hand));
     }
 
+    // Purple shimmer for the Brilliant spyglass only.
+    @Override
+    public boolean isFoil(ItemStack stack) {
+        return stack.getItem() == Extras.SPYGLASS.get() || super.isFoil(stack);
+    }
+
     @Override public int getUseDuration(ItemStack stack) { return 72000; }
     @Override public UseAction getUseAnimation(ItemStack stack) { return UseAction.NONE; }
 }

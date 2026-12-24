@@ -1,6 +1,128 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "brilliantmod:item/brilliant_spyglass"
+  "loader": "forge:separate-perspective",
+  "gui_light": "front",
+  "base": {
+    "textures": {
+      "f": "brilliantmod:item/spyglass_front",
+      "r": "brilliantmod:item/spyglass_rear",
+      "l": "brilliantmod:item/spyglass_lens",
+      "particle": "brilliantmod:item/spyglass_front"
+    },
+    "elements": [
+      {
+        "from": [
+          6.5,
+          8,
+          6.5
+        ],
+        "to": [
+          9.5,
+          15,
+          9.5
+        ],
+        "faces": {
+          "north": {
+            "texture": "#f"
+          },
+          "south": {
+            "texture": "#f"
+          },
+          "east": {
+            "texture": "#f"
+          },
+          "west": {
+            "texture": "#f"
+          },
+          "up": {
+            "texture": "#l"
+          },
+          "down": {
+            "texture": "#f"
+          }
+        }
+      },
+      {
+        "from": [
+          7,
+          1,
+          7
+        ],
+        "to": [
+          9,
+          8,
+          9
+        ],
+        "faces": {
+          "north": {
+            "texture": "#r"
+          },
+          "south": {
+            "texture": "#r"
+          },
+          "east": {
+            "texture": "#r"
+          },
+          "west": {
+            "texture": "#r"
+          },
+          "up": {
+            "texture": "#r"
+          },
+          "down": {
+            "texture": "#r"
+          }
+        }
+      }
+    ],
+    "display": {
+      "thirdperson_righthand": {
+        "translation": [
+          0,
+          1,
+          0
+        ]
+      },
+      "thirdperson_lefthand": {
+        "translation": [
+          0,
+          1,
+          0
+        ]
+      },
+      "firstperson_righthand": {
+        "translation": [
+          0,
+          2,
+          0
+        ]
+      },
+      "firstperson_lefthand": {
+        "translation": [
+          0,
+          2,
+          0
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "brilliantmod:item/spyglass"
+      }
+    },
+    "ground": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "brilliantmod:item/spyglass"
+      }
+    },
+    "fixed": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "brilliantmod:item/spyglass"
+      }
+    }
   }
 }
