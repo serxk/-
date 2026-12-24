@@ -1,0 +1,12 @@
+{
+  "spyglass_use": {
+    "sounds": [
+      "brilliantmod:spyglass_use"
+    ]
+  },
+  "spyglass_stop": {
+    "sounds": [
+      "brilliantmod:spyglass_stop"
+    ]
+  }
+}

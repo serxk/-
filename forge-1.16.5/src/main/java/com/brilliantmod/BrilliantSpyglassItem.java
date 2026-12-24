@@ -3,6 +3,7 @@ package com.brilliantmod;
 import net.minecraft.util.Hand;
 import net.minecraft.util.ActionResult;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.UseAction;
@@ -15,8 +16,14 @@ public class BrilliantSpyglassItem extends Item {
 
     @Override
     public ActionResult<ItemStack> use(World level, PlayerEntity player, Hand hand) {
+        player.playSound(Extras.SPYGLASS_USE.get(), 1.0F, 1.0F);
         player.startUsingItem(hand);
         return ActionResult.consume(player.getItemInHand(hand));
+    }
+
+    @Override
+    public void releaseUsing(ItemStack stack, World world, LivingEntity user, int timeLeft) {
+        user.playSound(Extras.SPYGLASS_STOP.get(), 1.0F, 1.0F);
     }
 
     // Purple shimmer for the Brilliant spyglass only.

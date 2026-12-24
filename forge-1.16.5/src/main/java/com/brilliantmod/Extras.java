@@ -5,6 +5,8 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.EntityClassification;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.Item;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.SoundEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -29,8 +31,17 @@ public final class Extras {
     public static final RegistryObject<Item> PLAIN_SPYGLASS = ITEMS.register("spyglass",
             () -> new BrilliantSpyglassItem(new Item.Properties().stacksTo(1).tab(ItemGroup.TAB_TOOLS)));
 
+    private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, BrilliantMod.ID);
+    public static final RegistryObject<SoundEvent> SPYGLASS_USE = sound("spyglass_use");
+    public static final RegistryObject<SoundEvent> SPYGLASS_STOP = sound("spyglass_stop");
+
+    private static RegistryObject<SoundEvent> sound(String name) {
+        return SOUNDS.register(name, () -> new SoundEvent(new ResourceLocation(BrilliantMod.ID, name)));
+    }
+
     static void register(IEventBus bus) {
         ITEMS.register(bus);
+        SOUNDS.register(bus);
         ENTITIES.register(bus);
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(STAND.get(), LivingEntity.createLivingAttributes().build()));
         MinecraftForge.EVENT_BUS.addListener(BrilliantStand::onDrop);
