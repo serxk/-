@@ -1,0 +1,19 @@
+{
+  "parent": "brilliantmod:jeweler",
+  "display": {
+    "icon": {
+      "item": "minecraft:smithing_table"
+    },
+    "title": {
+      "translate": "advancements.brilliantmod.other_trade.title"
+    },
+    "description": {
+      "translate": "advancements.brilliantmod.other_trade.description"
+    }
+  },
+  "criteria": {
+    "exchanged": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

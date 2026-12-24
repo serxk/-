@@ -8,5 +8,7 @@
   "advancements.brilliantmod.jeweler.title": "Ювелир",
   "advancements.brilliantmod.jeweler.description": "Получите свой первый бриллиант",
   "advancements.brilliantmod.new_currency.title": "Новая валюта",
-  "advancements.brilliantmod.new_currency.description": "Совершите первую покупку за бриллианты"
+  "advancements.brilliantmod.new_currency.description": "Совершите первую покупку за бриллианты",
+  "advancements.brilliantmod.other_trade.title": "Другая торговля",
+  "advancements.brilliantmod.other_trade.description": "Обменяйте изумруд или бриллианты у инструментальщика"
 }

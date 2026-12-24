@@ -45,5 +45,6 @@ public final class Extras {
         ENTITIES.register(bus);
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(STAND.get(), LivingEntity.createLivingAttributes().build()));
         MinecraftForge.EVENT_BUS.addListener(BrilliantStand::onDrop);
+        MinecraftForge.EVENT_BUS.addListener(Loot::onLoad);
     }
 }

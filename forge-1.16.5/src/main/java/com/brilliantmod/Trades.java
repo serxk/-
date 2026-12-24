@@ -1,5 +1,6 @@
 package com.brilliantmod;
 
+import net.minecraft.entity.merchant.villager.VillagerProfession;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -74,7 +75,18 @@ public class Trades {
         }
         boolean enabled = enabled(merchant);
         List<MerchantOffer> wanted = new ArrayList<>();
+        // The toolsmith's two exchange trades keep their stock and get no Brilliant copy.
+        boolean toolsmith = enabled && Config.maxStack() >= 2 && merchant instanceof VillagerEntity
+                && ((VillagerEntity) merchant).getVillagerData().getProfession() == VillagerProfession.TOOLSMITH;
+        ExchangeOffer[] exchange = new ExchangeOffer[2];
         for (MerchantOffer o : offers) {
+            boolean toBrilliants = ExchangeOffer.matches(o, true);
+            if (toBrilliants || ExchangeOffer.matches(o, false)) {
+                int i = toBrilliants ? 0 : 1;
+                exchange[i] = o instanceof ExchangeOffer ? (ExchangeOffer) o
+                        : new ExchangeOffer(o.getBaseCostA().copy(), o.getResult().copy(), o.getUses(), merchant);
+                continue;
+            }
             // Drops our old offers (also copies reloaded from the save) and any trade with Brilliants or halves.
             if (o instanceof LinkedOffer || isOurs(o.getBaseCostA()) || isOurs(o.getCostB()) || isOurs(o.getResult())) {
                 continue;
@@ -84,6 +96,11 @@ public class Trades {
             if (deal != null) {
                 LinkedOffer old = linked.get(o);
                 wanted.add(old != null ? old : new LinkedOffer(o, deal, merchant));
+            }
+        }
+        if (toolsmith) {
+            for (int i = 0; i < 2; i++) {
+                wanted.add(exchange[i] != null ? exchange[i] : ExchangeOffer.create(i == 0, merchant));
             }
         }
         if (!offers.equals(wanted)) {

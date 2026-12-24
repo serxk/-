@@ -37,5 +37,6 @@ public final class Extras {
             }
         });
         MinecraftForge.EVENT_BUS.addListener(BrilliantStand::onDrop);
+        MinecraftForge.EVENT_BUS.addListener(Loot::onLoad);
     }
 }

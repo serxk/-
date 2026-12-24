@@ -69,16 +69,16 @@ final class LinkedOffer extends MerchantOffer {
         b.shrink(d.costB.getCount());
         boolean bought = d.costA.getItem() == BrilliantMod.BRILLIANT.get() || d.costB.getItem() == BrilliantMod.BRILLIANT.get();
         if (bought && merchant.getTradingPlayer() instanceof ServerPlayer) {
-            award((ServerPlayer) merchant.getTradingPlayer());
+            award((ServerPlayer) merchant.getTradingPlayer(), "new_currency", "bought");
         }
         return true;
     }
 
-    // Vanilla triggers cannot see what was paid, so the first Brilliant purchase is granted here.
-    private static void award(ServerPlayer player) {
-        Advancement advancement = player.server.getAdvancements().getAdvancement(new ResourceLocation(BrilliantMod.ID, "new_currency"));
+    // Vanilla triggers cannot see what was paid, so these advancements are granted from code.
+    static void award(ServerPlayer player, String name, String criterion) {
+        Advancement advancement = player.server.getAdvancements().getAdvancement(new ResourceLocation(BrilliantMod.ID, name));
         if (advancement != null) {
-            player.getAdvancements().award(advancement, "bought");
+            player.getAdvancements().award(advancement, criterion);
         }
     }
 }
